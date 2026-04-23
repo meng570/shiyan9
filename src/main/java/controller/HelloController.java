@@ -1,39 +1,47 @@
 package com.stu.helloserver.controller;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.stu.helloserver.common.Result;
-import com.stu.helloserver.dto.UserDTO;
+import com.stu.helloserver.entity.User;
+import com.stu.helloserver.entity.UserJoinInfoVO;
+import com.stu.helloserver.mapper.UserMapper;
 import com.stu.helloserver.service.UserService;
-import jakarta.annotation.Resource;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/user")
+@RequestMapping("/api")
 public class HelloController {
 
-    @Resource
+    @Autowired
     private UserService userService;
 
-    // 注册接口
-    @PostMapping("/register")
-    public Result<String> register(@RequestBody UserDTO userDTO) {
-        return userService.register(userDTO);
+    @Autowired
+    private UserMapper userMapper;
+
+    // 原有分页接口
+    @GetMapping("/user/page")
+    public Result<Page<User>> getUserPage(
+            @RequestParam(defaultValue = "1") Integer pageNum,
+            @RequestParam(defaultValue = "2") Integer pageSize
+    ){
+        return userService.getUserPage(pageNum, pageSize);
     }
 
-    // 登录接口
-    @PostMapping("/login")
-    public Result<String> login(@RequestBody UserDTO userDTO) {
-        return userService.login(userDTO);
-    }
-
-    // 查询用户信息（需要登录）
-    @GetMapping("/{id}")
-    public Result<String> getUserInfo(@PathVariable Long id) {
-        return userService.getUserInfo(id);
-    }
-
-    // 测试接口
-    @GetMapping("/hello")
-    public Result<String> hello() {
-        return Result.success("Hello Server!");
+    // 联查分页（带电话、地址）
+    @GetMapping("/user/info/page")
+    public Result<IPage<UserJoinInfoVO>> getUserInfoPage(
+            @RequestParam(defaultValue = "1") Integer pageNum,
+            @RequestParam(defaultValue = "2") Integer pageSize
+    ) {
+        Page<UserJoinInfoVO> page = new Page<>(pageNum, pageSize);
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        IPage<UserJoinInfoVO> result = userMapper.selectUserAndInfoPage(page, wrapper);
+        return Result.success(result);
     }
 }
