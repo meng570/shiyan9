@@ -1,9 +1,9 @@
 package com.stu.helloserver.service;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.stu.helloserver.common.Result;
-import com.stu.helloserver.entity.User;
+import com.stu.helloserver.entity.UserJoinInfoVO;
 
 public interface UserService {
-    Result<Page<User>> getUserPage(Integer pageNum, Integer pageSize);
+    Result<UserJoinInfoVO> getUserJoinInfo(Long userId);
+    Result<String> updateUserInfo(Long userId, String realName, String phone, String address);
 }

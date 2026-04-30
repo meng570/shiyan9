@@ -9,10 +9,9 @@ import lombok.Data;
 @TableName("user_info")
 public class UserInfo {
     @TableId(type = IdType.AUTO)
-    private Integer id;
+    private Long id;
+    private Long userId;
     private String realName;
     private String phone;
     private String address;
-    @com.baomidou.mybatisplus.annotation.TableField("user_id")
-    private Integer userId;
 }

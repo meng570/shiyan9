@@ -4,24 +4,22 @@ import lombok.Data;
 
 @Data
 public class Result<T> {
-    private Integer code;
+    private int code;
     private String msg;
     private T data;
 
-    // 成功返回
     public static <T> Result<T> success(T data) {
-        Result<T> result = new Result<>();
-        result.setCode(ResultCode.SUCCESS.getCode());
-        result.setMsg(ResultCode.SUCCESS.getMsg());
-        result.setData(data);
-        return result;
+        Result<T> r = new Result<>();
+        r.setCode(200);
+        r.setMsg("成功");
+        r.setData(data);
+        return r;
     }
 
-    // 失败返回
-    public static <T> Result<T> error(ResultCode resultCode) {
-        Result<T> result = new Result<>();
-        result.setCode(resultCode.getCode());
-        result.setMsg(resultCode.getMsg());
-        return result;
+    public static <T> Result<T> error(String msg) {
+        Result<T> r = new Result<>();
+        r.setCode(500);
+        r.setMsg(msg);
+        return r;
     }
 }
